@@ -1,59 +1,96 @@
+<img src="assets/banner.png" alt="Nathan Ferreira Santos, Full-Stack Software Engineer" width="100%">
 
-<div align="center">
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Poppins&weight=500&size=30&pause=1000&color=8A35FF&center=true&vCenter=true&width=600&lines=%F0%9F%96%90%F0%9F%8F%BB+Ol%C3%A1%2C+eu+sou+Nathan+Santos;%F0%9F%A7%91%F0%9F%8F%BB%E2%80%8D%F0%9F%8E%93+Estudante+Engenharia+de+Software;%F0%9F%93%98+Desenvolvedor+Full+Stack" alt="Typing SVG" /></a>
-</div>
+Sertãozinho, SP · aberto a trabalho remoto · [nathannfs.com](https://nathannfs.com) · [LinkedIn](https://www.linkedin.com/in/nathannfs) · nathann.santoss2@gmail.com
 
-&nbsp;
+---
 
-<div align="center">
-  <a href="https://nathannfs.vercel.app/" target="_blank">
-    <img src="https://img.shields.io/badge/meu_site-nathanfs-A020F0.svg?&style=for-the-badge" alt="Meu site">
-  </a>
-</div>
+## Sobre
 
-## Sobre mim
+Trabalho com SaaS multi-tenant em produção, do modelo de dados ao contêiner que sobe. Hoje toco duas plataformas na OMD do Brasil.
 
-Sou um desenvolvedor apaixonado por desafios criativos e soluções inovadoras. Atualmente faço pós graduação em Engenharia de Software e faço cursos na plataforma Rocketseat. Meu objetivo é elevar meus conhecimentos no mercado de trabalho, misturando arte e código para criar experiências e soluções únicas.
+Na primeira, um SaaS de gestão agrícola, escrevi o backend em NestJS, Prisma e PostgreSQL, com arquitetura em camadas de domínio, casos de uso e repositórios. Também containerizei a aplicação e escrevi o pipeline de deploy, o que permitiu tirar a plataforma do Google App Engine.
 
-## Habilidades Tecnológicas
+Na segunda, uma plataforma de telemetria de frotas, escrevi a estrutura inicial do projeto: o monorepo em Turborepo, a modelagem em Drizzle, o isolamento multi-tenant por Row Level Security aplicado por requisição e os dados geoespaciais em PostGIS. Hoje seis desenvolvedores trabalham sobre ela.
 
-<img src="https://raw.githubusercontent.com/MicaelliMedeiros/micaellimedeiros/master/image/computer-illustration.png" min-width="400px" max-width="400px" width="400px" align="right" alt="Computador iuriCode">
+Antes de programar profissionalmente passei dois anos em engenharia elétrica e mecatrônica na indústria. É de onde vem meu interesse por telemetria, MQTT e dado de dispositivo.
 
-&nbsp;
+## No que estou mexendo agora
 
-💻 Aqui estão algumas das tecnologias que eu domino e estudo:
+- Migrando um SaaS de agendamento de Supabase para infraestrutura própria: VPS com Coolify, Postgres em contêiner, Next 16 e Drizzle, preservando o RLS via `SET LOCAL`.
+- Estudando o que muda no isolamento de tenant quando o controle sai do PostgREST e passa a ser feito na borda da aplicação.
 
-- Linguagens de Programação:
+## Como eu trabalho
 
-    [![My Skills](https://skillicons.dev/icons?i=javascript,java)](https://skillicons.dev)
-    
-- Frameworks e Bibliotecas:
+Algumas coisas que eu defendo em code review, para você saber no que está se metendo.
 
-    [![My Skills](https://skillicons.dev/icons?i=next,react,tailwind,styledcomponents)](https://skillicons.dev)
-    
-- Dados:
+**Controle de acesso mora no banco.** Row Level Security em vez de confiar que toda query da aplicação lembrou do `where tenant_id`. Uma porta só, e ela falha alto se ninguém declarou o tenant:
 
-    [![My Skills](https://skillicons.dev/icons?i=postgres,firebase,mongo)](https://skillicons.dev)
-  
-- Ferramentas e Tecnologias:
+```mermaid
+flowchart LR
+    W["Widget no site<br/>do cliente"] --> API["API HTTP"]
+    A["Atendente<br/>WhatsApp"] --> API
+    API --> D["Camada de domínio"]
+    P["Painel<br/>Server Components"] --> D
+    D --> T["withTenant()<br/>SET LOCAL app.current_tenant"]
+    T --> PG[("PostgreSQL<br/>Row Level Security")]
+```
 
-    [![My Skills](https://skillicons.dev/icons?i=vscode,visualstudio,figma,git,github,docker,prisma)](https://skillicons.dev)
-    
-- Desenvolvimento Web:
+O painel chama o domínio direto, sem dar a volta pela própria API por HTTP. O widget e o atendente passam pela API porque são clientes externos de verdade e precisam de contrato versionado. Uma implementação da regra, três consumidores.
 
-    [![My Skills](https://skillicons.dev/icons?i=html,css)](https://skillicons.dev)
+**Invariante que o banco consegue garantir, o banco garante.** Overbooking, por exemplo, é constraint de exclusão no Postgres, não `if` no código da aplicação.
 
+**Regra de negócio não sabe o que é HTTP.** É o que permite a mesma função servir a rota e o Server Component sem duplicar nada.
 
+**Teste no que quebra caro:** regra de negócio, política de acesso, cálculo de disponibilidade. Não persigo cobertura.
 
-## Vamos Criar Algo Incrível! 💫
+**Migration é arquivo versionado**, nunca clique em painel. Foi o que deixou uma migração inteira de plataforma virar portabilidade em vez de reescrita.
 
-💬 Quer colaborar em um projeto criativo e inovador? Estou sempre aberto a novas ideias e parcerias. Entre em contato comigo para discutirmos como podemos criar algo verdadeiramente extraordinário juntos. ✉️
+**Documento a decisão, não o código.** O nome da função diz o que ela faz. O porquê de eu ter escolhido de propósito um caminho pior vai para o SPEC.
 
-<a href = "mailto:nathann.santoss2@gmail.com"> <img src="https://img.shields.io/badge/-Gmail-%23333?style=for-the-badge&logo=gmail&logoColor=white" target="_blank"></a>
-<a href="https://www.linkedin.com/in/nathannfs/" target="_blank"><img src="https://img.shields.io/badge/-LinkedIn-%230077B5?style=for-the-badge&logo=linkedin&logoColor=white"  target="_blank"></a>
-  
-<div  align="center" >
-    <img width=40% align="center" src="https://github-readme-stats.vercel.app/api/top-langs/?username=nathannfs&theme=blue-white" />
-</div>
+## Stack
 
-<img width=100% src="https://capsule-render.vercel.app/api?type=waving&color=23238E&height=120&section=footer"/>
+| | |
+|---|---|
+| **Linguagens** | TypeScript, JavaScript, SQL |
+| **Backend** | Node.js, NestJS, Fastify, Express, APIs REST, Prisma, Drizzle |
+| **Frontend** | React, Next.js, Angular, TailwindCSS, React Query, React Hook Form, Zod |
+| **Dados** | PostgreSQL, PostGIS, Row Level Security, Redis, MQTT |
+| **Infra** | Docker, Docker Compose, Nginx, Caddy, GitHub Actions, DigitalOcean |
+| **Testes** | Vitest, Playwright |
+| **Arquitetura** | multi-tenancy, DDD, SOLID, RBAC, monorepo (Nx, Turborepo) |
+
+## Projetos
+
+### Público
+
+**[portfolio-dev](https://github.com/nathannfs/portfolio-dev)** · Next.js 15, React 19, TypeScript, Drizzle, PostgreSQL
+
+Meu portfólio, no ar em **[nathannfs.com](https://nathannfs.com)**. Não é página estática: os projetos ficam no Postgres e são editados por uma área administrativa com NextAuth, as traduções em pt-BR e inglês moram numa coluna aditiva (adicionar idioma não migra dado), e `sitemap`, `robots` e `llms.txt` são gerados a partir do banco.
+
+### Privados
+
+São produtos que eu vendo, por isso o código é fechado. Se quiser olhar qualquer um deles, me chama que eu libero seu acesso.
+
+**Plataforma de agendamento multi-tenant** · Next.js, Drizzle, PostgreSQL, Docker
+
+Cerca de 13 mil linhas. Isolamento por Row Level Security, com 16 políticas sobre 29 tabelas. Tem painel administrativo, widget para embutir em site de terceiro e API própria. Trava de overbooking feita com constraint de exclusão no Postgres. Roda em VPS com Docker Compose, proxy reverso e backup diário. Regras de negócio e políticas de acesso cobertas por testes em Vitest e Playwright.
+
+**Atendente de WhatsApp com IA** · Node.js, TypeScript, WhatsApp Cloud API
+
+Integração multi-tenant com a API oficial da Meta. Lê a mensagem do cliente, consulta serviços e horários por API e registra o agendamento durante a conversa.
+
+**Gerador de currículos** · Next.js, PostgreSQL, Stripe
+
+SaaS com cobrança em três moedas, roteamento entre Stripe e PIX conforme o país, e internacionalização com next-intl.
+
+## Experiência
+
+| Período | Onde | O quê |
+|---|---|---|
+| 2025 a hoje | OMD do Brasil | Desenvolvedor full-stack em duas plataformas SaaS |
+| 2024 a 2025 | Drivetech | Analista de Inovação: web em Next.js, mobile em React Native, APIs em Fastify |
+| 2022 a 2024 | Drivetech | Engenharia elétrica e mecatrônica, de estagiário a desenhista pleno |
+
+**Formação:** pós-graduação em Engenharia de Software (Descomplica, 2025) e tecnólogo em Mecatrônica Industrial (Fatec Sertãozinho, 2023).
+
+**Idiomas:** português nativo. Inglês avançado em leitura e escrita técnica, conversação intermediária.
