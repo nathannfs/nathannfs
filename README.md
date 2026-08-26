@@ -1,96 +1,100 @@
 <img src="assets/banner.png" alt="Nathan Ferreira Santos, Full-Stack Software Engineer" width="100%">
 
-Sertãozinho, SP · aberto a trabalho remoto · [nathannfs.com](https://nathannfs.com) · [LinkedIn](https://www.linkedin.com/in/nathannfs) · nathann.santoss2@gmail.com
+Sertãozinho, Brazil (UTC-3) · open to remote · [nathannfs.com](https://nathannfs.com) · [LinkedIn](https://www.linkedin.com/in/nathannfs) · nathann.santoss2@gmail.com
 
 ---
 
-## Sobre
+## About
 
-Trabalho com SaaS multi-tenant em produção, do modelo de dados ao contêiner que sobe. Hoje toco duas plataformas na OMD do Brasil.
+I work on multi-tenant SaaS in production, from the data model down to the container that ships it. Right now I'm on two platforms at OMD do Brasil.
 
-Na primeira, um SaaS de gestão agrícola, escrevi o backend em NestJS, Prisma e PostgreSQL, com arquitetura em camadas de domínio, casos de uso e repositórios. Também containerizei a aplicação e escrevi o pipeline de deploy, o que permitiu tirar a plataforma do Google App Engine.
+On the first, an agricultural management SaaS, I wrote the backend in NestJS, Prisma and PostgreSQL, with separate domain, use-case and repository layers. I also containerized the application and wrote the deploy pipeline, which is what made moving the platform off Google App Engine possible.
 
-Na segunda, uma plataforma de telemetria de frotas, escrevi a estrutura inicial do projeto: o monorepo em Turborepo, a modelagem em Drizzle, o isolamento multi-tenant por Row Level Security aplicado por requisição e os dados geoespaciais em PostGIS. Hoje seis desenvolvedores trabalham sobre ela.
+On the second, a fleet telemetry platform, I wrote the initial structure of the project: the Turborepo monorepo, the Drizzle data model, multi-tenant isolation through Row Level Security applied per request, and the geospatial data in PostGIS. Six developers build on it today.
 
-Antes de programar profissionalmente passei dois anos em engenharia elétrica e mecatrônica na indústria. É de onde vem meu interesse por telemetria, MQTT e dado de dispositivo.
+Before I wrote software for a living I spent two years in electrical and mechatronics engineering in industry. That's where my interest in telemetry, MQTT and device data comes from.
 
-## No que estou mexendo agora
+## What I'm working on now
 
-- Migrando um SaaS de agendamento de Supabase para infraestrutura própria: VPS com Coolify, Postgres em contêiner, Next 16 e Drizzle, preservando o RLS via `SET LOCAL`.
-- Estudando o que muda no isolamento de tenant quando o controle sai do PostgREST e passa a ser feito na borda da aplicação.
+- Running my own scheduling SaaS in production. It came off a backend-as-a-service and onto a VPS this year, keeping Row Level Security by moving the tenant into a session variable set per transaction instead of an authenticated user.
+- Shipped a deposit flow: the customer holds a slot with a Pix payment, and the hold expires on its own if nobody pays.
+- Replaced magic-link sign-in with a six-digit code, because a home-screen web app on iOS keeps its own cookie jar, so the link opened in Safari and the app kept asking for login.
+- Reading up on query plans, indexes and lock behaviour in Postgres, using that platform's own queries as the lab.
 
-## Como eu trabalho
+## How I work
 
-Algumas coisas que eu defendo em code review, para você saber no que está se metendo.
+A few things I argue for in code review, so you know what you're getting into.
 
-**Controle de acesso mora no banco.** Row Level Security em vez de confiar que toda query da aplicação lembrou do `where tenant_id`. Uma porta só, e ela falha alto se ninguém declarou o tenant:
+**Access control belongs in the database.** Row Level Security instead of trusting that every query in the application remembered its `where tenant_id`. One door, and it fails loudly when nobody declared the tenant:
 
 ```mermaid
 flowchart LR
-    W["Widget no site<br/>do cliente"] --> API["API HTTP"]
-    A["Atendente<br/>WhatsApp"] --> API
-    API --> D["Camada de domínio"]
-    P["Painel<br/>Server Components"] --> D
+    W["Widget on the<br/>client's website"] --> API["HTTP API"]
+    A["WhatsApp<br/>assistant"] --> API
+    API --> D["Domain layer"]
+    P["Admin panel<br/>Server Components"] --> D
     D --> T["withTenant()<br/>SET LOCAL app.current_tenant"]
     T --> PG[("PostgreSQL<br/>Row Level Security")]
 ```
 
-O painel chama o domínio direto, sem dar a volta pela própria API por HTTP. O widget e o atendente passam pela API porque são clientes externos de verdade e precisam de contrato versionado. Uma implementação da regra, três consumidores.
+The panel calls the domain directly instead of looping back through its own API over HTTP. The widget and the assistant go through the API because they are genuinely external clients and need a versioned contract. One implementation of the rule, three consumers.
 
-**Invariante que o banco consegue garantir, o banco garante.** Overbooking, por exemplo, é constraint de exclusão no Postgres, não `if` no código da aplicação.
+**If the database can guarantee an invariant, the database guarantees it.** Overbooking, for example, is an exclusion constraint in Postgres, not an `if` in application code.
 
-**Regra de negócio não sabe o que é HTTP.** É o que permite a mesma função servir a rota e o Server Component sem duplicar nada.
+**Business rules don't know what HTTP is.** That's what lets the same function serve the route and the Server Component without duplicating anything.
 
-**Teste no que quebra caro:** regra de negócio, política de acesso, cálculo de disponibilidade. Não persigo cobertura.
+**Test what breaks expensively:** business rules, access policies, availability math. I don't chase coverage.
 
-**Migration é arquivo versionado**, nunca clique em painel. Foi o que deixou uma migração inteira de plataforma virar portabilidade em vez de reescrita.
+**Migrations are versioned files**, never clicks in a dashboard. That's what turned a whole platform migration into portability instead of a rewrite.
 
-**Documento a decisão, não o código.** O nome da função diz o que ela faz. O porquê de eu ter escolhido de propósito um caminho pior vai para o SPEC.
+**I document the decision, not the code.** The function name says what it does. Why I deliberately picked the worse path goes in the spec.
+
+**When a server calls on someone's behalf, its IP stops identifying who asked.** I learned that one the hard way: a per-IP rate limit meant every tenant shared a single bucket, and one person hammering one business could stall bookings for all the others.
 
 ## Stack
 
 | | |
 |---|---|
-| **Linguagens** | TypeScript, JavaScript, SQL |
-| **Backend** | Node.js, NestJS, Fastify, Express, APIs REST, Prisma, Drizzle |
+| **Languages** | TypeScript, JavaScript, SQL |
+| **Backend** | Node.js, NestJS, Fastify, Express, REST APIs, Prisma, Drizzle |
 | **Frontend** | React, Next.js, Angular, TailwindCSS, React Query, React Hook Form, Zod |
-| **Dados** | PostgreSQL, PostGIS, Row Level Security, Redis, MQTT |
-| **Infra** | Docker, Docker Compose, Nginx, Caddy, GitHub Actions, DigitalOcean |
-| **Testes** | Vitest, Playwright |
-| **Arquitetura** | multi-tenancy, DDD, SOLID, RBAC, monorepo (Nx, Turborepo) |
+| **Data** | PostgreSQL, PostGIS, Row Level Security, Redis, MQTT |
+| **Infra** | Docker, Docker Compose, Nginx, Traefik, Coolify, GitHub Actions, DigitalOcean, Google Cloud |
+| **Testing** | Vitest, Playwright |
+| **Architecture** | multi-tenancy, DDD, SOLID, RBAC, monorepo (Nx, Turborepo) |
 
-## Projetos
+## Projects
 
-### Público
+### Public
 
-**[portfolio-dev](https://github.com/nathannfs/portfolio-dev)** · Next.js 15, React 19, TypeScript, Drizzle, PostgreSQL
+**[portfolio-dev](https://github.com/nathannfs/portfolio-dev)** · Next.js 15, React 19, TypeScript, Tailwind
 
-Meu portfólio, no ar em **[nathannfs.com](https://nathannfs.com)**. Não é página estática: os projetos ficam no Postgres e são editados por uma área administrativa com NextAuth, as traduções em pt-BR e inglês moram numa coluna aditiva (adicionar idioma não migra dado), e `sitemap`, `robots` e `llms.txt` são gerados a partir do banco.
+My portfolio, live at **[nathannfs.com](https://nathannfs.com)**. Not a static page: the projects live in Postgres and are edited through an admin area with NextAuth, the pt-BR and English translations sit in an additive column (adding a language doesn't migrate data), and `sitemap`, `robots` and `llms.txt` are generated from the database.
 
-### Privados
+### Private
 
-São produtos que eu vendo, por isso o código é fechado. Se quiser olhar qualquer um deles, me chama que eu libero seu acesso.
+These are products I sell, so the code is closed. If you want to look at any of them, message me and I'll grant you access.
 
-**Plataforma de agendamento multi-tenant** · Next.js, Drizzle, PostgreSQL, Docker
+**Multi-tenant scheduling platform** · Next.js, Drizzle, PostgreSQL, Docker
 
-Cerca de 13 mil linhas. Isolamento por Row Level Security, com 16 políticas sobre 29 tabelas. Tem painel administrativo, widget para embutir em site de terceiro e API própria. Trava de overbooking feita com constraint de exclusão no Postgres. Roda em VPS com Docker Compose, proxy reverso e backup diário. Regras de negócio e políticas de acesso cobertas por testes em Vitest e Playwright.
+About 27,000 lines. Tenant isolation through Row Level Security: scope policies on 9 tables, forced so the rules apply to the table owner as well, with the tenant set per transaction through a session variable. It has an admin panel, an embeddable booking widget for third-party sites and its own API. Overbooking is blocked by an exclusion constraint in Postgres. It runs on a VPS with Docker Compose, a reverse proxy and daily backups. 299 tests in Vitest and Playwright cover the business rules and the access policies.
 
-**Atendente de WhatsApp com IA** · Node.js, TypeScript, WhatsApp Cloud API
+**AI WhatsApp assistant** · Node.js, TypeScript, WhatsApp Cloud API
 
-Integração multi-tenant com a API oficial da Meta. Lê a mensagem do cliente, consulta serviços e horários por API e registra o agendamento durante a conversa.
+Multi-tenant integration with Meta's official API, approved through Meta's app review. It reads the customer's message, looks up services and availability through the API and books the appointment during the conversation. The model gets exactly three tools and nothing else, so there is no delete, no cancel and no arbitrary query to talk it into: what it cannot reach is a guarantee, while a prompt is only a suggestion. Webhook signatures are verified before anything is processed.
 
-**Gerador de currículos** · Next.js, PostgreSQL, Stripe
+**Résumé generator** · Next.js, PostgreSQL, Stripe
 
-SaaS com cobrança em três moedas, roteamento entre Stripe e PIX conforme o país, e internacionalização com next-intl.
+SaaS with billing in three currencies, routing between Stripe and Pix depending on the country, and internationalization with next-intl.
 
-## Experiência
+## Experience
 
-| Período | Onde | O quê |
+| Period | Where | What |
 |---|---|---|
-| 2025 a hoje | OMD do Brasil | Desenvolvedor full-stack em duas plataformas SaaS |
-| 2024 a 2025 | Drivetech | Analista de Inovação: web em Next.js, mobile em React Native, APIs em Fastify |
-| 2022 a 2024 | Drivetech | Engenharia elétrica e mecatrônica, de estagiário a desenhista pleno |
+| 2025 to now | OMD do Brasil | Full-stack developer on two SaaS platforms |
+| 2024 to 2025 | Drivetech | Innovation Analyst: web in Next.js, mobile in React Native, APIs in Fastify |
+| 2022 to 2024 | Drivetech | Electrical and mechatronics engineering, from intern to mid-level designer |
 
-**Formação:** pós-graduação em Engenharia de Software (Descomplica, 2025) e tecnólogo em Mecatrônica Industrial (Fatec Sertãozinho, 2023).
+**Education:** Postgraduate Certificate in Software Engineering (Descomplica, 2025) and a Technologist Degree in Industrial Mechatronics (Fatec Sertãozinho, 2023).
 
-**Idiomas:** português nativo. Inglês avançado em leitura e escrita técnica, conversação intermediária.
+**Languages:** Portuguese native. English advanced in technical reading and writing, intermediate conversation.
