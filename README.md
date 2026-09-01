@@ -10,7 +10,7 @@ I work on multi-tenant SaaS in production, from the data model down to the conta
 
 On the first, an agricultural management SaaS, I wrote the backend in NestJS, Prisma and PostgreSQL, with separate domain, use-case and repository layers. I also containerized the application and wrote the deploy pipeline, which is what made moving the platform off Google App Engine possible.
 
-On the second, a fleet telemetry platform, I wrote the initial structure of the project: the Turborepo monorepo, the Drizzle data model, multi-tenant isolation through Row Level Security applied per request, and the geospatial data in PostGIS. Six developers build on it today.
+On the second, a fleet telemetry platform, I wrote the initial structure of the project: the Turborepo monorepo, the Drizzle data model, multi-tenant isolation through Row Level Security applied per request, and the geospatial data in PostGIS. The team builds on it today.
 
 Before I wrote software for a living I spent two years in electrical and mechatronics engineering in industry. That's where my interest in telemetry, MQTT and device data comes from.
 
