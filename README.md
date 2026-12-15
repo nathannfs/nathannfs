@@ -71,6 +71,14 @@ The panel calls the domain directly instead of looping back through its own API 
 
 My portfolio, live at **[nathannfs.com](https://nathannfs.com)**. Not a static page: the projects live in Postgres and are edited through an admin area with NextAuth, the pt-BR and English translations sit in an additive column (adding a language doesn't migrate data), and `sitemap`, `robots` and `llms.txt` are generated from the database.
 
+**[offline-field-sync](https://github.com/nathannfs/offline-field-sync)** · React, IndexedDB, Hono, Vitest
+
+A phone app for drivers who record farm pickups where there is no signal. Pickups are saved on the phone and sent on their own when the signal returns, and a retry never creates a duplicate: the id is born on the phone and the server ignores a copy it already has. The tests simulate the connection dropping right after the server saved.
+
+**[board](https://github.com/nathannfs/board)** · Next.js 16, Hono, Zod OpenAPI, Drizzle, Better Auth
+
+A public product roadmap, live at **[board.nathannfs.com](https://board.nathannfs.com)**. The API and the app ship in the same deployment, and the API documents itself through OpenAPI.
+
 ### Private
 
 These are products I sell, so the code is closed. If you want to look at any of them, message me and I'll grant you access.
