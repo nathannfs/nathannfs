@@ -87,6 +87,14 @@ A booking API for many businesses at once where the database makes the two promi
 
 A WhatsApp receptionist for a clinic: it checks the calendar, offers only times that are really free, books the one the patient picks, and hands the chat to a person for pain, cancellations or complaints. The webhook checks Meta's signature, answers each message once even when Meta retries, and the model can only book for the patient it is talking to. A mock mode runs the whole flow with no keys.
 
+**[pix-digital-store](https://github.com/nathannfs/pix-digital-store)** · TypeScript, Hono, SQLite, Pix BR Code
+
+A store that sells digital files paid by Pix. It builds the Pix code by hand (EMV fields and CRC16), accepts the bank's payment notice only with a valid signature and only once, and sends the download email through an outbox with retries, so a crash never loses or doubles a delivery. A built-in bank simulator runs the whole flow with no account.
+
+**[net-salary-api](https://github.com/nathannfs/net-salary-api)** · Go, standard library
+
+How much of a gross salary is left in Portugal, Spain (Madrid) and Brazil with the 2026 rules. Each rule cites the article it comes from, and the tests use worked examples, including the Brazilian tax office's own published ones.
+
 **[board](https://github.com/nathannfs/board)** · Next.js 16, Hono, Zod OpenAPI, Drizzle, Better Auth
 
 A public product roadmap, live at **[board.nathannfs.com](https://board.nathannfs.com)**. The API and the app ship in the same deployment, and the API documents itself through OpenAPI.
