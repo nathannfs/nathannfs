@@ -83,6 +83,10 @@ A dark, animated landing page for a physiotherapy clinic that still scores 100 o
 
 A booking API for many businesses at once where the database makes the two promises: a clinic never sees another clinic's data (forced Row Level Security, no tenant filter anywhere in the code), and two customers never get the same slot (an exclusion constraint, tested with simultaneous requests). Retries are safe through idempotency keys stored in the same transaction.
 
+**[clinic-whatsapp-assistant](https://github.com/nathannfs/clinic-whatsapp-assistant)** · TypeScript, WhatsApp Cloud API, Claude (tool use), Hono, SQLite
+
+A WhatsApp receptionist for a clinic: it checks the calendar, offers only times that are really free, books the one the patient picks, and hands the chat to a person for pain, cancellations or complaints. The webhook checks Meta's signature, answers each message once even when Meta retries, and the model can only book for the patient it is talking to. A mock mode runs the whole flow with no keys.
+
 **[board](https://github.com/nathannfs/board)** · Next.js 16, Hono, Zod OpenAPI, Drizzle, Better Auth
 
 A public product roadmap, live at **[board.nathannfs.com](https://board.nathannfs.com)**. The API and the app ship in the same deployment, and the API documents itself through OpenAPI.
