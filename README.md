@@ -79,6 +79,10 @@ A phone app for drivers who record farm pickups where there is no signal. Pickup
 
 A dark, animated landing page for a physiotherapy clinic that still scores 100 on Lighthouse. Real photos, an editorial typeface and many animations, all in CSS and one 5 KB script. The lead form works even without JavaScript, the ad tags only load after cookie consent, and each scrolling frame costs under 4 ms.
 
+**[tenant-booking-api](https://github.com/nathannfs/tenant-booking-api)** · NestJS, PostgreSQL, Zod, Vitest
+
+A booking API for many businesses at once where the database makes the two promises: a clinic never sees another clinic's data (forced Row Level Security, no tenant filter anywhere in the code), and two customers never get the same slot (an exclusion constraint, tested with simultaneous requests). Retries are safe through idempotency keys stored in the same transaction.
+
 **[board](https://github.com/nathannfs/board)** · Next.js 16, Hono, Zod OpenAPI, Drizzle, Better Auth
 
 A public product roadmap, live at **[board.nathannfs.com](https://board.nathannfs.com)**. The API and the app ship in the same deployment, and the API documents itself through OpenAPI.
