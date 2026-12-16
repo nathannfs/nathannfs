@@ -75,6 +75,10 @@ My portfolio, live at **[nathannfs.com](https://nathannfs.com)**. Not a static p
 
 A phone app for drivers who record farm pickups where there is no signal. Pickups are saved on the phone and sent on their own when the signal returns, and a retry never creates a duplicate: the id is born on the phone and the server ignores a copy it already has. The tests simulate the connection dropping right after the server saved.
 
+**[fast-clinic-landing](https://github.com/nathannfs/fast-clinic-landing)** · Astro, TypeScript, CSS scroll-driven animations
+
+A dark, animated landing page for a physiotherapy clinic that still scores 100 on Lighthouse. Real photos, an editorial typeface and many animations, all in CSS and one 5 KB script. The lead form works even without JavaScript, the ad tags only load after cookie consent, and each scrolling frame costs under 4 ms.
+
 **[board](https://github.com/nathannfs/board)** · Next.js 16, Hono, Zod OpenAPI, Drizzle, Better Auth
 
 A public product roadmap, live at **[board.nathannfs.com](https://board.nathannfs.com)**. The API and the app ship in the same deployment, and the API documents itself through OpenAPI.
