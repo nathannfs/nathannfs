@@ -62,7 +62,7 @@ Net salary in Portugal, Spain and Brazil with the 2026 rules. Every rule cites i
 </tr>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/nathannfs/offline-field-sync"><img src="https://raw.githubusercontent.com/nathannfs/offline-field-sync/main/docs/offline.png" alt="offline-field-sync"></a>
+<a href="https://github.com/nathannfs/offline-field-sync"><img src="assets/offline-field-sync.png" alt="offline-field-sync"></a>
 <h3><a href="https://github.com/nathannfs/offline-field-sync">offline-field-sync</a></h3>
 <sub>React · IndexedDB · Hono · Vitest</sub><br>
 A phone app for farm pickups with no signal. Data is saved on the phone and sent when the signal returns, and a retry <b>never creates a duplicate</b>.
