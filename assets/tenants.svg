@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-labelledby="t d">
+  <title id="t">Row Level Security: one database, each business sees only its own rows</title>
+  <desc id="d">Three businesses send requests into the same PostgreSQL. Each request lands only in its own lane. A request that tries another business's rows is refused by the database.</desc>
+  <style>
+    .lbl { font: 600 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6f2f5; }
+    .sm { font: 500 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a9c2c9; }
+    .no { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #ff8a8a; }
+    .lane { fill: #0d3440; stroke: #24606f; }
+    .go { animation: go 3.6s cubic-bezier(.45,0,.2,1) infinite; }
+    .b { animation-delay: 1.2s } .c { animation-delay: 2.4s }
+    @keyframes go {
+      0% { transform: translateX(0); opacity: 0 }
+      10% { opacity: 1 }
+      70% { transform: translateX(560px); opacity: 1 }
+      85%, 100% { transform: translateX(560px); opacity: 0 }
+    }
+    .bad { animation: bad 7.2s ease-in-out infinite; animation-delay: .6s }
+    @keyframes bad {
+      0% { transform: translate(0, 0); opacity: 0 }
+      8% { opacity: 1 }
+      40% { transform: translate(330px, -36px) }
+      44% { transform: translate(322px, -36px) }
+      48% { transform: translate(332px, -36px) }
+      52% { transform: translate(324px, -36px); opacity: 1 }
+      62%, 100% { transform: translate(324px, -36px); opacity: 0 }
+    }
+    .denied { opacity: 0; animation: denied 7.2s ease-in-out infinite; animation-delay: .6s }
+    @keyframes denied { 0%, 40% { opacity: 0 } 44%, 58% { opacity: 1 } 66%, 100% { opacity: 0 } }
+    .wall { animation: wall 7.2s ease-in-out infinite; animation-delay: .6s }
+    @keyframes wall { 0%, 38% { stroke: #24606f } 44%, 56% { stroke: #ff8a8a } 64%, 100% { stroke: #24606f } }
+    @media (prefers-reduced-motion: reduce) {
+      .go, .bad, .denied, .wall { animation: none }
+      .go, .bad { opacity: 0 }
+      .denied { opacity: 1 }
+    }
+  </style>
+  <rect width="900" height="260" rx="14" fill="#071b21"/>
+
+  <text class="lbl" x="40" y="36">Three businesses, one database</text>
+  <text class="sm" x="860" y="36" text-anchor="end">SET LOCAL app.current_tenant</text>
+
+  <g>
+    <text class="lbl" x="40" y="92">Clinic A</text>
+    <text class="lbl" x="40" y="150">Clinic B</text>
+    <text class="lbl" x="40" y="208">Clinic C</text>
+  </g>
+
+  <path d="M140 87 H660 M140 145 H660 M140 203 H660" stroke="#1a4651" stroke-width="2" stroke-dasharray="4 6"/>
+
+  <rect class="wall" x="660" y="58" width="200" height="176" rx="12" fill="#0a2830" stroke="#24606f" stroke-width="1.5"/>
+  <text class="sm" x="760" y="76" text-anchor="middle">PostgreSQL</text>
+  <rect class="lane" x="676" y="86" width="168" height="34" rx="6"/>
+  <rect class="lane" x="676" y="128" width="168" height="34" rx="6"/>
+  <rect class="lane" x="676" y="170" width="168" height="34" rx="6"/>
+  <text class="sm" x="760" y="108" text-anchor="middle">rows of A</text>
+  <text class="sm" x="760" y="150" text-anchor="middle">rows of B</text>
+  <text class="sm" x="760" y="192" text-anchor="middle">rows of C</text>
+  <text class="sm" x="760" y="224" text-anchor="middle">FORCE ROW LEVEL SECURITY</text>
+
+  <circle class="go" cx="130" cy="87" r="7" fill="#5ccdf9"/>
+  <circle class="go b" cx="130" cy="145" r="7" fill="#7ee0b5"/>
+  <circle class="go c" cx="130" cy="203" r="7" fill="#f6c177"/>
+
+  <circle class="bad" cx="300" cy="145" r="7" fill="#ff8a8a"/>
+  <text class="no denied" x="600" y="120" text-anchor="middle">B asks for A: 0 rows</text>
+</svg>
