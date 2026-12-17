@@ -1,6 +1,11 @@
-<img src="assets/banner.png" alt="Nathan Ferreira Santos, Full-Stack Software Engineer" width="100%">
+<img src="assets/header.svg" alt="Nathan Ferreira Santos, Full-Stack Software Engineer" width="100%">
 
-Sertãozinho, Brazil (UTC-3) · open to remote · [nathannfs.com](https://nathannfs.com) · [LinkedIn](https://www.linkedin.com/in/nathannfs) · nathann.santoss2@gmail.com
+<p align="center">
+  Sertãozinho, Brazil (UTC-3) · open to remote<br><br>
+  <a href="https://nathannfs.com"><img src="https://img.shields.io/badge/portfolio-nathannfs.com-0d3440?style=for-the-badge&labelColor=071b21" alt="Portfolio: nathannfs.com"></a>
+  <a href="https://www.linkedin.com/in/nathannfs"><img src="https://img.shields.io/badge/LinkedIn-nathannfs-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=071b21" alt="LinkedIn"></a>
+  <a href="mailto:nathann.santoss2@gmail.com"><img src="https://img.shields.io/badge/e--mail-write_to_me-0d3440?style=for-the-badge&logo=gmail&logoColor=white&labelColor=071b21" alt="E-mail"></a>
+</p>
 
 ---
 
@@ -14,12 +19,156 @@ On the second, a fleet telemetry platform, I wrote the initial structure of the 
 
 Before I wrote software for a living I spent two years in electrical and mechatronics engineering in industry. That's where my interest in telemetry, MQTT and device data comes from.
 
-## What I'm working on now
+```mermaid
+flowchart LR
+    E["⚙️ 2022<br/>Electrical and<br/>mechatronics engineering"] --> I["💡 2024<br/>Innovation Analyst<br/>Next.js, React Native, Fastify"]
+    I --> O["🚜 2025<br/>OMD do Brasil<br/>agri SaaS backend"]
+    O --> T["🛰️ Now<br/>fleet telemetry platform<br/>+ my own SaaS"]
+    style T fill:#0d3440,stroke:#5ccdf9,color:#f1f7f9
+```
 
-- Running my own scheduling SaaS in production. It came off a backend-as-a-service and onto a VPS this year, keeping Row Level Security by moving the tenant into a session variable set per transaction instead of an authenticated user.
-- Shipped a deposit flow: the customer holds a slot with a Pix payment, and the hold expires on its own if nobody pays.
-- Replaced magic-link sign-in with a six-digit code, because a home-screen web app on iOS keeps its own cookie jar, so the link opened in Safari and the app kept asking for login.
-- Reading up on query plans, indexes and lock behaviour in Postgres, using that platform's own queries as the lab.
+## Public projects
+
+Every repository runs on its own machine with one command, uses only made-up data, and explains in plain words what problem it solves before any code.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/fast-clinic-landing"><img src="https://raw.githubusercontent.com/nathannfs/fast-clinic-landing/main/docs/preview.gif" alt="fast-clinic-landing preview"></a>
+<h3><a href="https://github.com/nathannfs/fast-clinic-landing">fast-clinic-landing</a></h3>
+<sub>Astro · TypeScript · CSS scroll-driven animations</sub><br>
+An animated clinic landing page that still scores <b>100 on Lighthouse</b>. The form works without JavaScript and ad tags wait for cookie consent.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/clinic-whatsapp-assistant"><img src="https://raw.githubusercontent.com/nathannfs/clinic-whatsapp-assistant/main/docs/simulator.png" alt="clinic-whatsapp-assistant simulator"></a>
+<h3><a href="https://github.com/nathannfs/clinic-whatsapp-assistant">clinic-whatsapp-assistant</a></h3>
+<sub>TypeScript · WhatsApp Cloud API · Claude tool use · Hono</sub><br>
+A WhatsApp receptionist that offers only free times, books the one the patient picks and <b>hands the chat to a person</b> when it should.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/pix-digital-store"><img src="https://raw.githubusercontent.com/nathannfs/pix-digital-store/main/docs/store-desktop.png" alt="pix-digital-store"></a>
+<h3><a href="https://github.com/nathannfs/pix-digital-store">pix-digital-store</a></h3>
+<sub>TypeScript · Hono · SQLite · Pix BR Code</sub><br>
+Sells digital files paid by Pix. The Pix code is built by hand, the bank's notice counts <b>only once</b>, and an outbox never loses or doubles a delivery.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/net-salary-api"><img src="https://raw.githubusercontent.com/nathannfs/net-salary-api/main/docs/compare-desktop.png" alt="net-salary-api"></a>
+<h3><a href="https://github.com/nathannfs/net-salary-api">net-salary-api</a></h3>
+<sub>Go · standard library only</sub><br>
+Net salary in Portugal, Spain and Brazil with the 2026 rules. Every rule cites its article and the tests use the <b>tax offices' own examples</b>.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/offline-field-sync"><img src="https://raw.githubusercontent.com/nathannfs/offline-field-sync/main/docs/offline.png" alt="offline-field-sync"></a>
+<h3><a href="https://github.com/nathannfs/offline-field-sync">offline-field-sync</a></h3>
+<sub>React · IndexedDB · Hono · Vitest</sub><br>
+A phone app for farm pickups with no signal. Data is saved on the phone and sent when the signal returns, and a retry <b>never creates a duplicate</b>.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/tenant-booking-api"><img src="assets/tenants.svg" alt="Animated diagram: each business only reaches its own rows"></a>
+<h3><a href="https://github.com/nathannfs/tenant-booking-api">tenant-booking-api</a></h3>
+<sub>NestJS · PostgreSQL · Zod · Vitest</sub><br>
+Bookings for many businesses at once. The database itself keeps each clinic's data apart and <b>blocks double booking</b>, tested with simultaneous requests.
+</td>
+</tr>
+</table>
+
+Also: **[portfolio-dev](https://github.com/nathannfs/portfolio-dev)**, my portfolio at [nathannfs.com](https://nathannfs.com) (Next.js 15, projects edited through an admin area, sitemap and `llms.txt` generated from the database), and **[board](https://github.com/nathannfs/board)**, a public roadmap at [board.nathannfs.com](https://board.nathannfs.com) (Next.js 16, Hono, OpenAPI, Better Auth).
+
+### How each one works
+
+<details>
+<summary><b>clinic-whatsapp-assistant</b>: from a WhatsApp message to a booked time</summary>
+
+```mermaid
+flowchart LR
+    A["💬 Patient writes<br/>on WhatsApp"] --> B{"Meta signature<br/>valid?"}
+    B -- no --> X["401, nothing runs"]
+    B -- yes --> C{"Message seen<br/>before?"}
+    C -- yes --> Y["Skip: Meta retried"]
+    C -- no --> D["Claude reads the chat"]
+    D --> E["🗓️ list free slots"]
+    D --> F["✅ book the slot"]
+    D --> G["🙋 hand off to a person"]
+    E & F --> D
+    style F fill:#0d3440,stroke:#7ee0b5,color:#f1f7f9
+```
+</details>
+
+<details>
+<summary><b>pix-digital-store</b>: paid exactly once, delivered exactly once</summary>
+
+```mermaid
+flowchart LR
+    A["🛒 Buyer picks<br/>a file"] --> B["Pix QR code<br/>for the exact price"]
+    B --> C["🏦 Bank sends<br/>a payment notice"]
+    C --> D{"Signed, new,<br/>right amount?"}
+    D -- no --> X["Ignored or kept<br/>for review"]
+    D -- yes --> E["One transaction:<br/>paid + e-mail queued"]
+    E --> F["📧 Worker sends,<br/>retries if it fails"]
+    F --> G["⬇️ Signed download<br/>link, 5 uses"]
+    style E fill:#0d3440,stroke:#5ccdf9,color:#f1f7f9
+```
+</details>
+
+<details>
+<summary><b>tenant-booking-api</b>: the database decides who sees what</summary>
+
+```mermaid
+flowchart LR
+    R["Request"] --> K{"Which door?"}
+    K -- "API key" --> T["tenant id"]
+    K -- "public page slug" --> T
+    T --> S["BEGIN<br/>SET LOCAL app.tenant_id"]
+    S --> Q["Queries with no<br/>tenant filter in code"]
+    Q --> P[("Postgres adds the filter<br/>Row Level Security, forced")]
+    P --> X["EXCLUDE constraint:<br/>no two bookings overlap"]
+    style P fill:#0d3440,stroke:#5ccdf9,color:#f1f7f9
+```
+</details>
+
+<details>
+<summary><b>offline-field-sync</b>: works with no signal, never duplicates</summary>
+
+```mermaid
+flowchart LR
+    A["🚜 Driver at the farm<br/>no signal"] --> B["Saved on the phone<br/>id born on the phone"]
+    B -->|"signal returns"| C["Sent automatically"]
+    C --> D{"Server already<br/>has this id?"}
+    D -- yes --> E["Answer ok, save nothing"]
+    D -- no --> F["Save it"]
+    F --> G["📊 Office downloads Excel"]
+```
+</details>
+
+<details>
+<summary><b>net-salary-api</b>: three countries, one answer</summary>
+
+```mermaid
+flowchart LR
+    A["💶 Yearly gross"] --> B{"Country"}
+    B -- PT --> P["Social security 11%<br/>IRS art. 68 formula"]
+    B -- ES --> E["Social security 6.5%<br/>State + Madrid scales"]
+    B -- BR --> R["INSS by bands<br/>IRRF + Law 15.270"]
+    P & E & R --> N["Net per year<br/>and per payment"]
+```
+</details>
+
+<details>
+<summary><b>fast-clinic-landing</b>: from an ad click to a lead</summary>
+
+```mermaid
+flowchart LR
+    A["📱 Click on an ad"] --> B["⚡ Page opens<br/>in under 1 s"]
+    B --> C["Reads services,<br/>how it works, FAQ"]
+    C --> D["Short form<br/>works without JS"]
+    D --> E["Clinic gets the lead"]
+    D --> F["Ad platform learns<br/>after consent"]
+```
+</details>
 
 ## How I work
 
@@ -35,6 +184,7 @@ flowchart LR
     P["Admin panel<br/>Server Components"] --> D
     D --> T["withTenant()<br/>SET LOCAL app.current_tenant"]
     T --> PG[("PostgreSQL<br/>Row Level Security")]
+    style PG fill:#0d3440,stroke:#5ccdf9,color:#f1f7f9
 ```
 
 The panel calls the domain directly instead of looping back through its own API over HTTP. The widget and the assistant go through the API because they are genuinely external clients and need a versioned contract. One implementation of the rule, three consumers.
@@ -51,55 +201,46 @@ The panel calls the domain directly instead of looping back through its own API 
 
 **When a server calls on someone's behalf, its IP stops identifying who asked.** I learned that one the hard way: a per-IP rate limit meant every tenant shared a single bucket, and one person hammering one business could stall bookings for all the others.
 
+## What I'm working on now
+
+- Running my own scheduling SaaS in production. It came off a backend-as-a-service and onto a VPS this year, keeping Row Level Security by moving the tenant into a session variable set per transaction instead of an authenticated user.
+- Shipped a deposit flow: the customer holds a slot with a Pix payment, and the hold expires on its own if nobody pays.
+- Replaced magic-link sign-in with a six-digit code, because a home-screen web app on iOS keeps its own cookie jar, so the link opened in Safari and the app kept asking for login.
+- Reading up on query plans, indexes and lock behaviour in Postgres, using that platform's own queries as the lab.
+
 ## Stack
+
+<p>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Node.js-5FA04E?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js">
+  <img src="https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS">
+  <img src="https://img.shields.io/badge/Fastify-000000?style=flat-square&logo=fastify&logoColor=white" alt="Fastify">
+  <img src="https://img.shields.io/badge/Hono-E36002?style=flat-square&logo=hono&logoColor=white" alt="Hono">
+  <img src="https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white" alt="Go">
+  <img src="https://img.shields.io/badge/React-087EA4?style=flat-square&logo=react&logoColor=white" alt="React">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular">
+  <img src="https://img.shields.io/badge/Astro-BC52EE?style=flat-square&logo=astro&logoColor=white" alt="Astro">
+  <img src="https://img.shields.io/badge/Tailwind-0F766E?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind">
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL">
+  <img src="https://img.shields.io/badge/PostGIS-2F5D8A?style=flat-square" alt="PostGIS">
+  <img src="https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma">
+  <img src="https://img.shields.io/badge/Drizzle-4D6B00?style=flat-square&logo=drizzle&logoColor=white" alt="Drizzle">
+  <img src="https://img.shields.io/badge/Redis-D82C20?style=flat-square&logo=redis&logoColor=white" alt="Redis">
+  <img src="https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white" alt="MQTT">
+  <img src="https://img.shields.io/badge/Docker-1D63ED?style=flat-square&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest">
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white" alt="Playwright">
+</p>
 
 | | |
 |---|---|
-| **Languages** | TypeScript, JavaScript, SQL |
-| **Backend** | Node.js, NestJS, Fastify, Express, REST APIs, Prisma, Drizzle |
-| **Frontend** | React, Next.js, Angular, TailwindCSS, React Query, React Hook Form, Zod |
-| **Data** | PostgreSQL, PostGIS, Row Level Security, Redis, MQTT |
-| **Infra** | Docker, Docker Compose, Nginx, Traefik, Coolify, GitHub Actions, DigitalOcean, Google Cloud |
-| **Testing** | Vitest, Playwright |
-| **Architecture** | multi-tenancy, DDD, SOLID, RBAC, monorepo (Nx, Turborepo) |
+| **Architecture** | multi-tenancy, Row Level Security, DDD, SOLID, RBAC, monorepo (Nx, Turborepo) |
+| **Infra** | Docker Compose, Nginx, Traefik, Coolify, DigitalOcean, Google Cloud |
+| **Integrations** | WhatsApp Cloud API, Claude tool use, Pix, Stripe |
 
-## Projects
-
-### Public
-
-**[portfolio-dev](https://github.com/nathannfs/portfolio-dev)** · Next.js 15, React 19, TypeScript, Tailwind
-
-My portfolio, live at **[nathannfs.com](https://nathannfs.com)**. Not a static page: the projects live in Postgres and are edited through an admin area with NextAuth, the pt-BR and English translations sit in an additive column (adding a language doesn't migrate data), and `sitemap`, `robots` and `llms.txt` are generated from the database.
-
-**[offline-field-sync](https://github.com/nathannfs/offline-field-sync)** · React, IndexedDB, Hono, Vitest
-
-A phone app for drivers who record farm pickups where there is no signal. Pickups are saved on the phone and sent on their own when the signal returns, and a retry never creates a duplicate: the id is born on the phone and the server ignores a copy it already has. The tests simulate the connection dropping right after the server saved.
-
-**[fast-clinic-landing](https://github.com/nathannfs/fast-clinic-landing)** · Astro, TypeScript, CSS scroll-driven animations
-
-A dark, animated landing page for a physiotherapy clinic that still scores 100 on Lighthouse. Real photos, an editorial typeface and many animations, all in CSS and one 5 KB script. The lead form works even without JavaScript, the ad tags only load after cookie consent, and each scrolling frame costs under 4 ms.
-
-**[tenant-booking-api](https://github.com/nathannfs/tenant-booking-api)** · NestJS, PostgreSQL, Zod, Vitest
-
-A booking API for many businesses at once where the database makes the two promises: a clinic never sees another clinic's data (forced Row Level Security, no tenant filter anywhere in the code), and two customers never get the same slot (an exclusion constraint, tested with simultaneous requests). Retries are safe through idempotency keys stored in the same transaction.
-
-**[clinic-whatsapp-assistant](https://github.com/nathannfs/clinic-whatsapp-assistant)** · TypeScript, WhatsApp Cloud API, Claude (tool use), Hono, SQLite
-
-A WhatsApp receptionist for a clinic: it checks the calendar, offers only times that are really free, books the one the patient picks, and hands the chat to a person for pain, cancellations or complaints. The webhook checks Meta's signature, answers each message once even when Meta retries, and the model can only book for the patient it is talking to. A mock mode runs the whole flow with no keys.
-
-**[pix-digital-store](https://github.com/nathannfs/pix-digital-store)** · TypeScript, Hono, SQLite, Pix BR Code
-
-A store that sells digital files paid by Pix. It builds the Pix code by hand (EMV fields and CRC16), accepts the bank's payment notice only with a valid signature and only once, and sends the download email through an outbox with retries, so a crash never loses or doubles a delivery. A built-in bank simulator runs the whole flow with no account.
-
-**[net-salary-api](https://github.com/nathannfs/net-salary-api)** · Go, standard library
-
-How much of a gross salary is left in Portugal, Spain (Madrid) and Brazil with the 2026 rules. Each rule cites the article it comes from, and the tests use worked examples, including the Brazilian tax office's own published ones.
-
-**[board](https://github.com/nathannfs/board)** · Next.js 16, Hono, Zod OpenAPI, Drizzle, Better Auth
-
-A public product roadmap, live at **[board.nathannfs.com](https://board.nathannfs.com)**. The API and the app ship in the same deployment, and the API documents itself through OpenAPI.
-
-### Private
+## Private products
 
 These are products I sell, so the code is closed. If you want to look at any of them, message me and I'll grant you access.
 
@@ -126,3 +267,10 @@ SaaS with billing in three currencies, routing between Stripe and Pix depending 
 **Education:** Postgraduate Certificate in Software Engineering (Descomplica, 2025) and a Technologist Degree in Industrial Mechatronics (Fatec Sertãozinho, 2023).
 
 **Languages:** Portuguese native. English advanced in technical reading and writing, intermediate conversation.
+
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nathannfs/nathannfs/output/snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/nathannfs/nathannfs/output/snake.svg" alt="Animation of a snake eating my GitHub contribution graph">
+</picture>

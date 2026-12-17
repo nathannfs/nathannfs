@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="t d">
+  <title id="t">Nathan Ferreira Santos, Full-Stack Software Engineer</title>
+  <desc id="d">Animated banner: name, role, stack, and data moving from a client through an API into PostgreSQL.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06161b"/>
+      <stop offset="1" stop-color="#0b2a33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.82" cy="0.45" r="0.45">
+      <stop offset="0" stop-color="#127c94" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#127c94" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#1c4450"/>
+    </pattern>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .name { font: 800 58px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f1f7f9; letter-spacing: -1px; }
+    .role { font: 600 17px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #5ccdf9; letter-spacing: 6px; }
+    .stack { font: 500 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a9c2c9; }
+    .node { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #d8eef3; }
+    .box { fill: #0d3440; stroke: #2a7486; stroke-width: 1.2; }
+    .wire { stroke: #1f5664; stroke-width: 2; fill: none; }
+    .rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+    .d1 { animation-delay: .1s } .d2 { animation-delay: .45s } .d3 { animation-delay: .8s } .d4 { animation-delay: 1.15s }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
+    .bar { transform-origin: 600px 0; transform: scaleX(0); animation: grow 1s .7s ease-out forwards; }
+    @keyframes grow { to { transform: scaleX(1) } }
+    .glow { animation: breathe 6s ease-in-out infinite; }
+    @keyframes breathe { 50% { opacity: .55 } }
+    .pkt { animation: travel 4.2s linear infinite; }
+    .p2 { animation-delay: 1.4s } .p3 { animation-delay: 2.8s }
+    @keyframes travel {
+      0% { transform: translateX(0); opacity: 0 }
+      6% { opacity: 1 }
+      94% { opacity: 1 }
+      100% { transform: translateX(1000px); opacity: 0 }
+    }
+    .db { animation: blink 4.2s ease-in-out infinite; }
+    @keyframes blink { 0%, 85% { stroke: #2a7486 } 92% { stroke: #5ccdf9 } 100% { stroke: #2a7486 } }
+    .caret { animation: caret 1s steps(1) infinite; }
+    @keyframes caret { 50% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) {
+      .rise, .bar { animation: none; opacity: 1; transform: none }
+      .glow, .pkt, .db, .caret { animation: none }
+      .pkt { opacity: 0 }
+    }
+  </style>
+
+  <rect width="1200" height="340" fill="url(#bg)"/>
+  <rect width="1200" height="340" fill="url(#dots)"/>
+  <rect class="glow" width="1200" height="340" fill="url(#glow)"/>
+
+  <text class="name rise d1" x="600" y="112" text-anchor="middle">Nathan Ferreira Santos</text>
+  <text class="role rise d2" x="600" y="152" text-anchor="middle">FULL-STACK SOFTWARE ENGINEER</text>
+  <rect class="bar" x="510" y="170" width="180" height="2.5" rx="1" fill="#2a9bb8"/>
+  <text class="stack rise d3" x="600" y="206" text-anchor="middle">TypeScript · Node.js · NestJS · React · Next.js · PostgreSQL · Go · Docker</text>
+
+  <g class="rise d4">
+    <path class="wire" d="M100 280 H1100"/>
+    <circle class="pkt" cx="100" cy="280" r="5" fill="#5ccdf9"/>
+    <circle class="pkt p2" cx="100" cy="280" r="5" fill="#5ccdf9"/>
+    <circle class="pkt p3" cx="100" cy="280" r="5" fill="#5ccdf9"/>
+    <g transform="translate(100 280)">
+      <rect class="box" x="-62" y="-20" width="124" height="40" rx="9"/>
+      <text class="node" text-anchor="middle" y="5">client</text>
+    </g>
+    <g transform="translate(366 280)">
+      <rect class="box" x="-62" y="-20" width="124" height="40" rx="9"/>
+      <text class="node" text-anchor="middle" y="5">HTTP API</text>
+    </g>
+    <g transform="translate(633 280)">
+      <rect class="box" x="-70" y="-20" width="140" height="40" rx="9"/>
+      <text class="node" text-anchor="middle" y="5">domain rules</text>
+    </g>
+    <g transform="translate(900 280)">
+      <rect class="box" x="-78" y="-20" width="156" height="40" rx="9"/>
+      <text class="node" text-anchor="middle" y="5">withTenant()</text>
+    </g>
+    <g transform="translate(1100 280)">
+      <rect class="box db" x="-70" y="-20" width="140" height="40" rx="20"/>
+      <text class="node" text-anchor="middle" y="5">Postgres + RLS</text>
+    </g>
+  </g>
+</svg>
