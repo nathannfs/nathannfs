@@ -1,7 +1,7 @@
 <img src="assets/header.svg" alt="Nathan Ferreira Santos, Full-Stack Software Engineer" width="100%">
 
 <p align="center">
-  Sertãozinho, Brazil (UTC-3) · open to remote<br><br>
+  Sertãozinho, Brazil (UTC-3)<br><br>
   <a href="https://nathannfs.com"><img src="https://img.shields.io/badge/portfolio-nathannfs.com-0d3440?style=for-the-badge&labelColor=071b21" alt="Portfolio: nathannfs.com"></a>
   <a href="https://www.linkedin.com/in/nathannfs"><img src="https://img.shields.io/badge/LinkedIn-nathannfs-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=071b21" alt="LinkedIn"></a>
   <a href="mailto:nathann.santoss2@gmail.com"><img src="https://img.shields.io/badge/e--mail-write_to_me-0d3440?style=for-the-badge&logo=gmail&logoColor=white&labelColor=071b21" alt="E-mail"></a>
