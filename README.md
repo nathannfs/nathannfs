@@ -29,9 +29,37 @@ flowchart LR
 
 ## Public projects
 
-Every repository runs on its own machine with one command, uses only made-up data, and explains in plain words what problem it solves before any code.
+Every repository runs on your own machine, uses only made-up data, and explains in plain words what problem it solves before any code.
 
 <table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/travel-hub"><img src="https://raw.githubusercontent.com/nathannfs/travel-hub/main/docs/itinerary.png" alt="travel-hub itinerary"></a>
+<h3><a href="https://github.com/nathannfs/travel-hub">travel-hub</a></h3>
+<sub>Go · SQLite · htmx</sub><br>
+Group trips: itinerary with time zones, expenses in any currency and who pays whom. Each visitor of the demo gets <b>a private database that expires</b>. <a href="https://viagem.nathannfs.com">Live demo</a>.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/inventory-predictor"><img src="https://raw.githubusercontent.com/nathannfs/inventory-predictor/main/docs/product-desktop.png" alt="inventory-predictor product page"></a>
+<h3><a href="https://github.com/nathannfs/inventory-predictor">inventory-predictor</a></h3>
+<sub>Next.js · PostgreSQL · Drizzle · Shopify webhooks</sub><br>
+Tells a small shop what to buy, how much and how long it can wait, with <b>the arithmetic on screen</b>. <a href="https://estoque.nathannfs.com">Live demo</a>.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/qrwise"><img src="https://raw.githubusercontent.com/nathannfs/qrwise/main/docs/scans-desktop.png" alt="qrwise scan charts"></a>
+<h3><a href="https://github.com/nathannfs/qrwise">qrwise</a></h3>
+<sub>Next.js · PostgreSQL · Drizzle</sub><br>
+QR codes that can point somewhere else after printing. Scans are counted <b>without storing the visitor's IP</b>. <a href="https://qr.nathannfs.com">Live demo</a>.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/nathannfs/board"><img src="https://raw.githubusercontent.com/nathannfs/board/main/docs/board.png" alt="board roadmap"></a>
+<h3><a href="https://github.com/nathannfs/board">board</a></h3>
+<sub>Next.js 16 · Hono · OpenAPI · Better Auth</sub><br>
+A public roadmap with votes and comments. Pages, API and API documentation come from <b>one app and one set of types</b>. <a href="https://board.nathannfs.com">Live demo</a>.
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://github.com/nathannfs/fast-clinic-landing"><img src="https://raw.githubusercontent.com/nathannfs/fast-clinic-landing/main/docs/preview.gif" alt="fast-clinic-landing preview"></a>
@@ -76,9 +104,50 @@ Bookings for many businesses at once. The database itself keeps each clinic's da
 </tr>
 </table>
 
-Also: my portfolio at **[nathannfs.com](https://nathannfs.com)** (Next.js 15, projects edited through an admin area, sitemap and `llms.txt` generated from the database), and **[board](https://github.com/nathannfs/board)**, a public roadmap at [board.nathannfs.com](https://board.nathannfs.com) (Next.js 16, Hono, OpenAPI, Better Auth).
+Also: my portfolio at **[nathannfs.com](https://nathannfs.com)** (Next.js 15, projects edited through an admin area, sitemap and `llms.txt` generated from the database).
 
 ### How each one works
+
+<details>
+<summary><b>travel-hub</b>: a private copy for each visitor</summary>
+
+```mermaid
+flowchart LR
+    A["Visitor presses<br/>the button"] --> B{"Room for<br/>one more?"}
+    B -- no --> X["Asks to<br/>try later"]
+    B -- yes --> C["New SQLite file<br/>with sample trips"]
+    C --> D["Only this visitor's<br/>cookie opens it"]
+    D -- "30 minutes idle" --> E["File deleted"]
+    style C fill:#0d3440,stroke:#5ccdf9,color:#f1f7f9
+```
+</details>
+
+<details>
+<summary><b>inventory-predictor</b>: from past sales to the next order</summary>
+
+```mermaid
+flowchart LR
+    A["Eight weeks<br/>of sales"] --> B["Leave out days<br/>with an empty shelf"]
+    B --> C["Sales per day"]
+    C --> D{"On hand + ordered<br/>at the reorder point?"}
+    D -- no --> E["How long<br/>it can wait"]
+    D -- yes --> F["How much to buy,<br/>in whole boxes"]
+    style F fill:#0d3440,stroke:#7ee0b5,color:#f1f7f9
+```
+</details>
+
+<details>
+<summary><b>qrwise</b>: the redirect never waits for the counter</summary>
+
+```mermaid
+flowchart LR
+    A["Phone reads<br/>the code"] --> B{"Code exists and the<br/>address is http(s)?"}
+    B -- no --> X["404"]
+    B -- yes --> C["Redirect<br/>right away"]
+    C --> D["Record the scan<br/>after the response"]
+    style C fill:#0d3440,stroke:#5ccdf9,color:#f1f7f9
+```
+</details>
 
 <details>
 <summary><b>clinic-whatsapp-assistant</b>: from a WhatsApp message to a booked time</summary>
