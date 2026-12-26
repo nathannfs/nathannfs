@@ -76,7 +76,7 @@ Bookings for many businesses at once. The database itself keeps each clinic's da
 </tr>
 </table>
 
-Also: **[portfolio-dev](https://github.com/nathannfs/portfolio-dev)**, my portfolio at [nathannfs.com](https://nathannfs.com) (Next.js 15, projects edited through an admin area, sitemap and `llms.txt` generated from the database), and **[board](https://github.com/nathannfs/board)**, a public roadmap at [board.nathannfs.com](https://board.nathannfs.com) (Next.js 16, Hono, OpenAPI, Better Auth).
+Also: my portfolio at **[nathannfs.com](https://nathannfs.com)** (Next.js 15, projects edited through an admin area, sitemap and `llms.txt` generated from the database), and **[board](https://github.com/nathannfs/board)**, a public roadmap at [board.nathannfs.com](https://board.nathannfs.com) (Next.js 16, Hono, OpenAPI, Better Auth).
 
 ### How each one works
 
