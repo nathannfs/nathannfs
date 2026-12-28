@@ -37,13 +37,13 @@ Every repository runs on your own machine, uses only made-up data, and explains 
 <a href="https://github.com/nathannfs/travel-hub"><img src="https://raw.githubusercontent.com/nathannfs/travel-hub/main/docs/itinerary.png" alt="travel-hub itinerary"></a>
 <h3><a href="https://github.com/nathannfs/travel-hub">travel-hub</a></h3>
 <sub>Go · SQLite · htmx</sub><br>
-Group trips: itinerary with time zones, expenses in any currency and who pays whom. Each visitor of the demo gets <b>a private database that expires</b>. <a href="https://viagem.nathannfs.com">Live demo</a>.
+Group trips: itinerary with time zones, expenses in any currency and who pays whom. Each visitor of the demo gets <b>a private database that expires</b>. <a href="https://travel-demo.nathannfs.com">Live demo</a>.
 </td>
 <td width="50%" valign="top">
 <a href="https://github.com/nathannfs/inventory-predictor"><img src="https://raw.githubusercontent.com/nathannfs/inventory-predictor/main/docs/product-desktop.png" alt="inventory-predictor product page"></a>
 <h3><a href="https://github.com/nathannfs/inventory-predictor">inventory-predictor</a></h3>
 <sub>Next.js · PostgreSQL · Drizzle · Shopify webhooks</sub><br>
-Tells a small shop what to buy, how much and how long it can wait, with <b>the arithmetic on screen</b>. <a href="https://estoque.nathannfs.com">Live demo</a>.
+Tells a small shop what to buy, how much and how long it can wait, with <b>the arithmetic on screen</b>. <a href="https://inventory.nathannfs.com">Live demo</a>.
 </td>
 </tr>
 <tr>
